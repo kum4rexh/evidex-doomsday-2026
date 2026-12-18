@@ -1,26 +1,256 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --accent: #2f4bff;
+  --accent-t: #6d84ff;
+  --night: #0e0f13;
+  --night2: #14161c;
+  --hall: #0b0c10;
+  --paper-h: #f6f3ec;
+  --paper: #f1ede4;
+  --bone: #ecebe6;
+  --grey: #8b909b;
+  --g: "Mona Sans", Arial, sans-serif;
+  --s: "Playfair Display", Georgia, serif;
+  --b: "Caveat Brush", cursive;
+  --m: "JetBrains Mono", monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--g);
+  background: var(--paper-h);
+  color: var(--night);
+  overflow-x: hidden;
+}
+
+.font-g {
+  font-family: var(--g);
+}
+.font-s {
+  font-family: var(--s);
+}
+.font-b {
+  font-family: var(--b);
+}
+.font-m {
+  font-family: var(--m);
+  font-variant-numeric: tabular-nums;
+}
+
+.cap {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+/* Subtle topographic circuit line background */
+.topo-bg {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(14, 15, 19, 0.05) 1px, transparent 1px),
+    repeating-radial-gradient(circle at 80% 30%, transparent 0, transparent 34px, rgba(14, 15, 19, 0.045) 35px, transparent 36px);
+  background-size: 44px 44px, 100% 100%;
+}
+
+.topo-bg-dark {
+  background-image:
+    repeating-radial-gradient(circle at 75% 35%, transparent 0, transparent 42px, rgba(236, 235, 230, 0.045) 43px, transparent 44px);
+}
+
+/* Preloader horizontal blinds */
+.slats i {
+  display: block;
+  flex: 1;
+  background: var(--accent);
+  margin: -1px 0;
+  transition: transform 0.75s cubic-bezier(0.75, 0, 0.2, 1);
+}
+.loader-done .slats i:nth-child(odd) {
+  transform: translateX(-105%);
+}
+.loader-done .slats i:nth-child(even) {
+  transform: translateX(105%);
+}
+
+@keyframes traceDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tracedraw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: traceDraw 1.15s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+/* Hover scribble wipe (Caveat Brush) */
+.scrib {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.55s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.oo-col:hover .scrib {
+  clip-path: inset(0 -12% 0 0);
+}
+
+/* Square Cobalt Arrow Button (.ibtn) */
+.ibtn {
+  width: 50px;
+  height: 50px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--paper-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.oo-col:hover .ibtn,
+.ibtn:hover {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+/* Hollow stroke ticker text */
+.stroke-text {
+  -webkit-text-stroke: 1.4px var(--bone);
+  color: transparent;
+}
+
+/* Wavy menu strikethrough */
+.sq-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.mlink:hover .sq-path,
+.mlink.active .sq-path {
+  stroke-dashoffset: 0;
+}
+
+/* Marquee animation */
+@keyframes marqScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.marq-track {
+  display: flex;
+  width: max-content;
+  animation: marqScroll 26s linear infinite;
+}
+
+@keyframes timelineRTL {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes timelineLTR {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.timeline-loop-rtl {
+  display: flex;
+  width: max-content;
+  animation: timelineRTL 22s linear infinite;
+}
+
+.timeline-loop-ltr {
+  display: flex;
+  width: max-content;
+  animation: timelineLTR 22s linear infinite;
+}
+
+.timeline-loop-paused {
+  animation-play-state: paused !important;
+}
+
+.timeline-stage-3d {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+}
+
+.timeline-card-3d {
+  transform: rotateY(-12deg) rotateX(6deg) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
+}
+
+.timeline-card-3d:hover {
+  transform: rotateY(0deg) rotateX(0deg) translateZ(48px) scale(1.05);
+  box-shadow: 0 28px 60px -15px rgba(14, 15, 19, 0.45);
+  z-index: 30;
+}
+
+/* Cobalt Caret blink */
+@keyframes caretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.2;
+  }
+}
+.caret-block {
+  display: inline-block;
+  width: 0.45em;
+  height: 0.88em;
+  background: var(--accent);
+  vertical-align: -0.08em;
+  margin-left: 0.1em;
+  animation: caretBlink 0.9s infinite;
+}
+
+/* Arlo Merren Editorial Photo Frame (.ph + .ph.mono) */
+.ph {
+  overflow: hidden;
+  border-radius: 10px;
+}
+.ph img {
+  transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ph:hover img {
+  transform: scale(1.04);
+}
+.ph.mono img {
+  filter: grayscale(1) contrast(0.94) brightness(0.96);
+}
+.ph.mono::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #1f2b6b;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(47, 75, 255, 0.35);
+  border-radius: 9999px;
 }

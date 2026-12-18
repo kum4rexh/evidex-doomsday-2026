@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#151722"/>
+  <g stroke="#2f4bff" stroke-width="2" fill="none" opacity="0.65">
+    <path d="M60 300 Q120 180 180 300 T300 300 T420 300 T540 300"/>
+    <path d="M60 300 Q120 420 180 300 T300 300 T420 300 T540 300" stroke="#6d84ff" stroke-opacity="0.45"/>
+  </g>
+  <rect x="60" y="420" width="480" height="110" rx="10" fill="#0e0f13" stroke="#2f4bff" stroke-opacity="0.5"/>
+  <text x="84" y="462" fill="#2f4bff" font-family="monospace" font-size="13" font-weight="bold">INTERCEPT // CONTRADICTION DETECTED</text>
+  <text x="84" y="492" fill="#ecebe6" font-family="monospace" font-size="12" opacity="0.8">TELEGRAM FORWARD CONTRADICTS TELEMETRY</text>
+  <text x="60" y="56" fill="#ecebe6" font-family="monospace" font-size="14" opacity="0.75">SIGNAL INTERCEPT · 15:05 IST</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e0f13"/>
+      <stop offset="100%" stop-color="#1b2240"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#g1)"/>
+  <g stroke="#2f4bff" stroke-opacity="0.35" fill="none">
+    <circle cx="450" cy="300" r="110" stroke-width="1.5"/>
+    <circle cx="450" cy="300" r="190" stroke-width="1" stroke-dasharray="8 6"/>
+    <circle cx="450" cy="300" r="270" stroke-width="1"/>
+    <path d="M120 420 L310 260 L480 340 L670 180 L790 240" stroke="#6d84ff" stroke-width="2.5"/>
+  </g>
+  <g fill="#ecebe6" font-family="monospace" font-size="13" opacity="0.7">
+    <text x="40" y="50">EVIDEX INDIA // BLUEPRINT LAYER 04</text>
+    <text x="40" y="72" fill="#6d84ff">SIMULATED DRILL CROSS-EXAM MATRIX</text>
+    <text x="580" y="560">SIMULATED SECTOR 07 · IST · INDIA</text>
+  </g>
+</svg>

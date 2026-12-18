@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Evidex — AI Forensic Evidence & Contradiction Board
 
-## Getting Started
+> **DOOMSDAY 2026 (AWS-SBG IIITM)** · **Track 04 — The Stark Files** · **Team Kinetix** (`Kumaresh` · `2026BCS-052`, `Komal Sharma` · `2026BCS-049`)
 
-First, run the development server:
+## Problem Statement
+During large-scale crises, conflicting field reports, social media forwards, sensor alerts, and photographs flood responders, making incident investigation and truth discovery difficult.
 
+## Solution Overview
+**Evidex** is an AI-powered forensic investigation and document intelligence platform built on AWS. Responders can upload crisis documents, logs, reports, and disaster photos to automatically extract claims and summaries, browse a searchable evidence library with an interactive 3D timeline, and detect factual contradictions with exact source citations.
+
+## Track 04 Features Implemented
+- **AI Document & Image Analysis, Extraction & Summaries:** Ingests text reports, uploaded documents (`.txt`, `.md`, `.log`, `.json`, `.csv`), and images (`PNG`/`JPG`/`WEBP`) via **Amazon Bedrock** (`ConverseCommand`) or **Google Gemini AI**, extracting structured claims, entities, credibility scores, and concise summaries.
+- **Searchable Evidence Library & Interactive 3D Timeline:** Filter by source type (`All`, `Report`, `Log`, `Photo`, `Alert`), search across titles, content, entities, and claims (plus `⌘K` Command Palette), and slide through the **3D Coverflow Crisis Timeline** using drag/swipe, Mac trackpad two-finger scroll, or buttons.
+- **Contradiction Detection with Source Citations:** Automatically cross-checks incoming evidence against existing records and highlights conflicts with side-by-side quoted citations (`SOURCE A` vs `CONFLICTING`) and AI reasoning.
+- **Innovation Edge — Inject Misleading Report:** 1-click **`INJECT`** button injects a spoofed emergency bulletin (`Forged Press Bulletin #99 — All-Clear Notice`) so judges can watch Evidex immediately flag inconsistencies.
+
+## Tech Stack & AWS Architecture
+- **Frontend & API:** Next.js (App Router), TypeScript, Tailwind CSS, GSAP, ScrollTrigger, Lenis
+- **AI Engine:** Amazon Bedrock (`ConverseCommand` multimodal text + vision) + Google Gemini API support
+- **Storage & Database:** Amazon S3 (raw evidence artifacts & images) + Amazon DynamoDB (case state, timeline, contradictions)
+- **Hosting:** AWS Amplify / AWS App Runner / Vercel
+
+## Local Development
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment Variables (AWS Live Mode)
+```env
+AWS_REGION=us-east-1
+BEDROCK_MODEL_ID=us.amazon.nova-lite-v1:0
+EVIDEX_S3_BUCKET=your-evidex-bucket
+EVIDEX_DDB_TABLE=evidex-cases
+GEMINI_API_KEY=optional-google-ai-studio-key
+```

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" width="600" height="720">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c1f26"/>
+      <stop offset="100%" stop-color="#0b0c10"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bgA)"/>
+  <path d="M0 440 Q150 380 300 430 T600 400 L600 720 L0 720 Z" fill="#2f4bff" fill-opacity="0.22"/>
+  <path d="M0 490 Q180 440 340 480 T600 460" fill="none" stroke="#ecebe6" stroke-opacity="0.4" stroke-width="2"/>
+  <g stroke="#ecebe6" stroke-opacity="0.18" fill="none">
+    <line x1="60" y1="120" x2="540" y2="120"/>
+    <line x1="60" y1="180" x2="420" y2="180"/>
+    <rect x="60" y="230" width="480" height="140" rx="8"/>
+  </g>
+  <text x="60" y="95" fill="#ecebe6" font-family="monospace" font-size="14" opacity="0.75">RESCUE DRILL BRAVO // FIELD LOG #14</text>
+  <text x="60" y="295" fill="#6d84ff" font-family="monospace" font-size="22" font-weight="bold">NORTH SPILLWAY</text>
+  <text x="60" y="330" fill="#ecebe6" font-family="monospace" font-size="13" opacity="0.7">13:45 IST · BRIDGE SPAN B CLOSED</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" width="600" height="460">
+  <rect width="600" height="460" fill="#10131c"/>
+  <g stroke="#6d84ff" stroke-opacity="0.3" fill="none">
+    <path d="M40 340 L120 280 L190 310 L260 190 L340 240 L420 120 L560 160" stroke-width="3"/>
+    <circle cx="260" cy="190" r="8" fill="#2f4bff"/>
+    <circle cx="420" cy="120" r="8" fill="#ecebe6"/>
+  </g>
+  <g fill="#ecebe6" font-family="monospace" font-size="13" opacity="0.75">
+    <text x="40" y="48">ZONE-B SUBSTATION // TELEMETRY</text>
+    <text x="40" y="72" fill="#6d84ff">STATUS: BACKUP MODE · 14:28 IST (INDIA)</text>
+    <text x="40" y="415">RELIEF CAMP ALPHA: 5.0 HRS RESERVE</text>
+  </g>
+</svg>
