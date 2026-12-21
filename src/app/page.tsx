@@ -1785,7 +1785,6 @@ export default function ArloMerrenEvidexPage() {
           </div>
           <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-end mb-12">
             <div>
-              <div className="cap text-[#2f4bff] mb-2">CLOUD & AI ARCHITECTURE</div>
               <h2 className="font-g font-extrabold uppercase text-[clamp(30px,4vw,52px)] leading-[0.95] tracking-[-0.03em]">
                 ENGINEERED FOR <span className="font-s font-normal text-[#2f4bff]">TRUTH</span>
               </h2>
