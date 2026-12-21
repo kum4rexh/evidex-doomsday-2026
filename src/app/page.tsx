@@ -696,7 +696,7 @@ export default function ArloMerrenEvidexPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f3ec] text-[#0e0f13] relative">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#f6f3ec] text-[#0e0f13] relative">
       {/* 0. ARLO MERREN COBALT HORIZONTAL BLINDS PRELOADER */}
       <div id="preloader-root">
         {!preloaderHidden && (
@@ -748,11 +748,11 @@ export default function ArloMerrenEvidexPage() {
       </div>
 
       {/* 4-CORNER FIXED CHROME */}
-      <header className="fixed top-4 left-4 right-4 z-[60] flex items-start justify-between pointer-events-none">
+      <header className="fixed top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 z-[60] flex items-center justify-between pointer-events-none">
         {/* Top-Left Polished Option B Reticle + Pulse Emblem + Wordmark */}
         <a
           href="#"
-          className={`pointer-events-auto flex items-center gap-3.5 transition-colors duration-300 ${
+          className={`pointer-events-auto flex items-center gap-2.5 sm:gap-3.5 transition-colors duration-300 ${
             isDarkHeader || menuOpen ? "text-[#ecebe6]" : "text-[#0e0f13]"
           }`}
         >
@@ -761,7 +761,7 @@ export default function ArloMerrenEvidexPage() {
             height="42"
             viewBox="0 0 44 44"
             fill="none"
-            className="shrink-0"
+            className="w-8 h-8 sm:w-[42px] sm:h-[42px] shrink-0"
             aria-hidden="true"
           >
             {/* Outer targeting ticks */}
@@ -789,27 +789,27 @@ export default function ArloMerrenEvidexPage() {
               strokeLinejoin="round"
             />
           </svg>
-          <span className="font-s text-[31px] tracking-[-0.035em] font-normal leading-none">
+          <span className="font-s text-[25px] sm:text-[31px] tracking-[-0.035em] font-normal leading-none">
             evidex
           </span>
         </a>
 
-        {/* Top-Right Action Pill + Asymmetric 50x50 Hamburger (Exact Arlo Merren 2-button chrome) */}
-        <div className="pointer-events-auto flex items-center gap-2.5">
+        {/* Top-Right Action Pill + Asymmetric Hamburger (Exact Arlo Merren 2-button chrome) */}
+        <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5">
           <button
             onClick={handleInjectMisleading}
             disabled={busyAction !== null}
-            className="h-[50px] px-5 rounded-[9px] bg-[#2f4bff] text-[#f6f3ec] font-g text-[18px] font-extrabold tracking-[-0.02em] flex items-center gap-2 hover:-translate-y-0.5 transition cursor-pointer disabled:opacity-60 shadow-lg shadow-[#2f4bff]/25"
+            className="h-[42px] sm:h-[50px] px-3.5 sm:px-5 rounded-[9px] bg-[#2f4bff] text-[#f6f3ec] font-g text-[14px] sm:text-[18px] font-extrabold tracking-[-0.02em] flex items-center gap-1.5 sm:gap-2 hover:-translate-y-0.5 transition cursor-pointer disabled:opacity-60 shadow-lg shadow-[#2f4bff]/25"
             style={{ fontStretch: "88%" }}
           >
-            <Flame className="w-4 h-4" />
+            <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>{busyAction === "inject" ? "ANALYZING..." : "INJECT"}</span>
           </button>
 
           <button
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle Menu"
-            className={`w-[50px] h-[50px] rounded-[9px] border-[1.5px] flex flex-col items-center justify-center gap-1.5 transition cursor-pointer ${
+            className={`w-[42px] h-[42px] sm:w-[50px] sm:h-[50px] rounded-[9px] border-[1.5px] flex flex-col items-center justify-center gap-1.5 transition cursor-pointer ${
               menuOpen
                 ? "bg-[#2f4bff] border-[#2f4bff] text-[#f6f3ec]"
                 : isDarkHeader
@@ -929,7 +929,7 @@ export default function ArloMerrenEvidexPage() {
       {/* Toast & Floating Evidex Reticle Button */}
       <div id="toast-root">
         {bannerMessage && (
-          <div className="fixed bottom-5 left-5 z-50 max-w-md rounded-xl bg-[#0e0f13] text-[#ecebe6] border border-[#2f4bff] px-4 py-3 text-xs shadow-2xl flex items-center justify-between gap-3">
+          <div className="fixed bottom-4 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto z-50 max-w-md rounded-xl bg-[#0e0f13] text-[#ecebe6] border border-[#2f4bff] px-4 py-3 text-xs shadow-2xl flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#2f4bff] shrink-0 animate-pulse" />
               <span>{bannerMessage.text}</span>
@@ -1028,11 +1028,11 @@ export default function ArloMerrenEvidexPage() {
           </div>
 
           {/* Mixed-Face Hero Display */}
-          <h1 className="text-center max-w-5xl leading-[0.92]">
-            <span className="block font-s text-[clamp(44px,7.5vw,104px)] font-normal tracking-[-0.035em] text-[#0e0f13]">
+          <h1 className="text-center max-w-full sm:max-w-5xl leading-[0.92] break-words">
+            <span className="block font-s text-[clamp(36px,7.5vw,104px)] font-normal tracking-[-0.035em] text-[#0e0f13]">
               Investigating
             </span>
-            <span className="block font-g text-[clamp(48px,8.2vw,116px)] font-extrabold uppercase tracking-[-0.04em] text-[#0e0f13]">
+            <span className="block font-g text-[clamp(38px,8.2vw,116px)] font-extrabold uppercase tracking-[-0.04em] text-[#0e0f13]">
               THE UNKNOWN
             </span>
           </h1>
@@ -1700,7 +1700,7 @@ export default function ArloMerrenEvidexPage() {
               setActiveTimelineIdx((i) => (i - 1 + len) % len);
             }
           }}
-          className="relative h-[360px] w-full flex items-center justify-center cursor-grab active:cursor-grabbing"
+          className="relative h-[340px] sm:h-[360px] w-full overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing"
           style={{ perspective: "1300px" }}
         >
           {caseState.timeline.map((ev, idx) => {
@@ -1959,7 +1959,7 @@ export default function ArloMerrenEvidexPage() {
       {/* ADD EVIDENCE MODAL */}
       {showUploadModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-[90] flex items-center justify-center p-4">
-          <div className="rounded-2xl bg-[#0e0f13] text-[#ecebe6] border border-white/15 max-w-lg w-full p-6 space-y-4">
+          <div className="rounded-2xl bg-[#0e0f13] text-[#ecebe6] border border-white/15 max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-g text-lg font-extrabold uppercase">Ingest Crisis Evidence</h3>
               <button

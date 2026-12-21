@@ -16,11 +16,13 @@
   --m: "JetBrains Mono", monospace;
 }
 
+html,
 body {
   font-family: var(--g);
   background: var(--paper-h);
   color: var(--night);
   overflow-x: hidden;
+  max-width: 100%;
 }
 
 .font-g {
