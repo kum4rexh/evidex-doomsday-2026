@@ -1787,7 +1787,7 @@ export default function ArloMerrenEvidexPage() {
             <div>
               <div className="cap text-[#2f4bff] mb-2">CLOUD & AI ARCHITECTURE</div>
               <h2 className="font-g font-extrabold uppercase text-[clamp(30px,4vw,52px)] leading-[0.95] tracking-[-0.03em]">
-                POWERED BY <span className="font-s font-normal text-[#2f4bff]">AWS & AI</span>
+                BUILT WITH <span className="font-s font-normal text-[#2f4bff]">CLOUD & AI</span>
               </h2>
             </div>
             <p className="text-sm text-[#0e0f13]/75 md:text-right">
