@@ -16,12 +16,15 @@
   --m: "JetBrains Mono", monospace;
 }
 
-html,
+html {
+  scroll-behavior: auto;
+}
+
 body {
   font-family: var(--g);
   background: var(--paper-h);
   color: var(--night);
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 

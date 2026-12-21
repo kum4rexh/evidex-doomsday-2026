@@ -195,15 +195,22 @@ export default function ArloMerrenEvidexPage() {
     const lenis = new Lenis({
       duration: 1.15,
       smoothWheel: true,
+      autoResize: true,
     });
+    lenis.on("scroll", ScrollTrigger.update);
 
     let rafId = 0;
     function raf(time: number) {
       lenis.raf(time);
-      ScrollTrigger.update();
       rafId = requestAnimationFrame(raf);
     }
     rafId = requestAnimationFrame(raf);
+
+    const resizeObs = new ResizeObserver(() => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    });
+    resizeObs.observe(document.body);
 
     const ctx = gsap.context(() => {
       // Hero Scroll Pin + Frame Shrink + Counter-Scrolling Tickers + Signature Stroke
@@ -336,6 +343,7 @@ export default function ArloMerrenEvidexPage() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      resizeObs.disconnect();
       ctx.revert();
       lenis.destroy();
     };
@@ -696,7 +704,7 @@ export default function ArloMerrenEvidexPage() {
   }
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#f6f3ec] text-[#0e0f13] relative">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#f6f3ec] text-[#0e0f13] relative">
       {/* 0. ARLO MERREN COBALT HORIZONTAL BLINDS PRELOADER */}
       <div id="preloader-root">
         {!preloaderHidden && (
