@@ -749,37 +749,45 @@ export default function ArloMerrenEvidexPage() {
 
       {/* 4-CORNER FIXED CHROME */}
       <header className="fixed top-4 left-4 right-4 z-[60] flex items-start justify-between pointer-events-none">
-        {/* Top-Left Custom Evidex Emblem + Stacked Wordmark */}
+        {/* Top-Left Polished Option B Reticle + Pulse Emblem + Wordmark */}
         <a
           href="#"
-          className={`pointer-events-auto flex items-center gap-3 transition-colors duration-300 ${
+          className={`pointer-events-auto flex items-center gap-3.5 transition-colors duration-300 ${
             isDarkHeader || menuOpen ? "text-[#ecebe6]" : "text-[#0e0f13]"
           }`}
         >
           <svg
-            width="40"
-            height="40"
-            viewBox="0 0 40 40"
+            width="42"
+            height="42"
+            viewBox="0 0 44 44"
             fill="none"
             className="shrink-0"
             aria-hidden="true"
           >
-            <rect
-              x="1.5"
-              y="1.5"
-              width="37"
-              height="37"
-              rx="9"
+            {/* Outer targeting ticks */}
+            <path
+              d="M22 2.5V6.5M22 37.5V41.5M2.5 22H6.5M37.5 22H41.5"
               stroke="currentColor"
               strokeWidth="1.75"
-            />
-            <path
-              d="M12 13.5H27.5M12 20H23.5M12 26.5H27.5"
-              stroke="currentColor"
-              strokeWidth="2.4"
               strokeLinecap="round"
+              opacity="0.7"
             />
-            <circle cx="27" cy="20" r="3.2" fill="#2f4bff" />
+            {/* Cobalt circular reticle */}
+            <circle
+              cx="22"
+              cy="22"
+              r="12.5"
+              stroke="#2f4bff"
+              strokeWidth="2.4"
+            />
+            {/* Crisp verification pulse waveform */}
+            <path
+              d="M14 22.5H17.5L19.8 17.5L22.6 27L25.4 20.5L27 22.5H30"
+              stroke="#2f4bff"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
           <span className="font-s text-[31px] tracking-[-0.035em] font-normal leading-none">
             evidex
@@ -918,7 +926,7 @@ export default function ArloMerrenEvidexPage() {
         </div>
       </div>
 
-      {/* Alert Notification Toast (stable wrapper prevents GSAP pin-spacer insertBefore mismatch) */}
+      {/* Toast & Floating Evidex Reticle Button */}
       <div id="toast-root">
         {bannerMessage && (
           <div className="fixed bottom-5 left-5 z-50 max-w-md rounded-xl bg-[#0e0f13] text-[#ecebe6] border border-[#2f4bff] px-4 py-3 text-xs shadow-2xl flex items-center justify-between gap-3">
@@ -932,6 +940,32 @@ export default function ArloMerrenEvidexPage() {
           </div>
         )}
       </div>
+
+      {/* Floating Evidex Reticle Button (bottom-left, replaces Next.js dev badge) */}
+      <button
+        onClick={() => setShowCmdK(true)}
+        title="Evidex Command Palette (⌘K)"
+        aria-label="Open Evidex Command Palette"
+        className="fixed bottom-5 left-5 z-40 w-11 h-11 rounded-xl bg-[#0e0f13] border border-white/15 shadow-xl flex items-center justify-center hover:border-[#2f4bff] hover:scale-105 transition cursor-pointer"
+      >
+        <svg width="26" height="26" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path
+            d="M22 2.5V6.5M22 37.5V41.5M2.5 22H6.5M37.5 22H41.5"
+            stroke="#f6f3ec"
+            strokeWidth="2"
+            strokeLinecap="round"
+            opacity="0.75"
+          />
+          <circle cx="22" cy="22" r="12.5" stroke="#2f4bff" strokeWidth="2.8" />
+          <path
+            d="M14 22.5H17.5L19.8 17.5L22.6 27L25.4 20.5L27 22.5H30"
+            stroke="#2f4bff"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
 
       {/* 1. PINNED HERO WITH SCROLL SHRINK + COUNTER-SCROLLING DUAL MARQUEE + SIGNATURE */}
       <div className="hero-pin-wrapper">
@@ -1042,7 +1076,7 @@ export default function ArloMerrenEvidexPage() {
           </svg>
 
           {/* Bottom-Left Chamfered SVG Badge (.nextcard) */}
-          <div className="hidden md:flex absolute bottom-6 left-6 w-[118px] h-[200px] p-3 flex-col justify-between">
+          <div className="hidden md:flex absolute bottom-20 left-6 w-[118px] h-[200px] p-3 flex-col justify-between">
             <svg viewBox="0 0 100 180" className="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
               <path
                 d="M1 1 H99 V158 L80 179 H1 Z"
