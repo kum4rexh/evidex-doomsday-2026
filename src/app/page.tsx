@@ -1337,12 +1337,13 @@ export default function ArloMerrenEvidexPage() {
                     idx % 2 === 1 ? "lg:mt-24" : ""
                   }`}
                 >
-                  {/* Background Visual Plate with mix-blend-lighten + hover tilt-zoom */}
+                  {/* Background Visual Plate with subtle scrim so SVG text never overlaps card labels */}
                   <img
                     src={plateImg}
                     alt=""
-                    className="pointer-events-none absolute inset-2 w-[calc(100%-16px)] h-[calc(100%-16px)] object-cover opacity-25 mix-blend-lighten transition-transform duration-700 ease-out group-hover:scale-[1.07] group-hover:-rotate-2"
+                    className="pointer-events-none absolute inset-2 w-[calc(100%-16px)] h-[calc(100%-16px)] object-cover opacity-[0.14] mix-blend-lighten transition-transform duration-700 ease-out group-hover:scale-[1.07] group-hover:-rotate-2"
                   />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b0c10]/80 via-[#0b0c10]/35 to-[#0b0c10]/85" />
 
                   {/* Chamfered SVG Outline Path */}
                   <svg
@@ -1381,12 +1382,12 @@ export default function ArloMerrenEvidexPage() {
                     </p>
                   </div>
 
-                  {/* Bottom-Right Notch Metadata */}
-                  <div className="relative z-10 flex items-end justify-between">
-                    <span className="text-[10px] text-[#8b909b] truncate max-w-[55%]">
+                  {/* Bottom Metadata Row (positioned cleanly above chamfered notch) */}
+                  <div className="relative z-10 flex items-center justify-between gap-2 pb-2.5">
+                    <span className="text-[10px] text-[#8b909b] truncate max-w-[56%]">
                       {item.sourceName}
                     </span>
-                    <span className="font-s italic text-xs text-[#6d84ff]">
+                    <span className="font-s italic text-xs text-[#6d84ff] shrink-0">
                       {item.timestamp.replace("2026-12-18 ", "").replace("2026-12-17 ", "")}
                     </span>
                   </div>
