@@ -17,10 +17,4 @@
   </g>
   <circle cx="600" cy="325" r="170" fill="none" stroke="#2f4bff" stroke-opacity="0.4" stroke-width="2"/>
   <circle cx="600" cy="325" r="240" fill="none" stroke="#6d84ff" stroke-opacity="0.2" stroke-dasharray="10 8"/>
-  <text x="600" y="315" text-anchor="middle" fill="#ecebe6" font-family="serif" font-size="44" font-style="italic" opacity="0.9">
-    Every contradiction leaves a trace.
-  </text>
-  <text x="600" y="355" text-anchor="middle" fill="#6d84ff" font-family="monospace" font-size="13" letter-spacing="4">
-    EVIDEX INDIA DRILL ARCHIVE // TRACK 04
-  </text>
 </svg>

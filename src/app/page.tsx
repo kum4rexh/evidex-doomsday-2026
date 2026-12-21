@@ -752,8 +752,10 @@ export default function ArloMerrenEvidexPage() {
         {/* Top-Left Polished Option B Reticle + Pulse Emblem + Wordmark */}
         <a
           href="#"
-          className={`pointer-events-auto flex items-center gap-2.5 sm:gap-3.5 transition-colors duration-300 ${
-            isDarkHeader || menuOpen ? "text-[#ecebe6]" : "text-[#0e0f13]"
+          className={`pointer-events-auto flex items-center gap-2.5 sm:gap-3.5 px-2.5 py-1.5 rounded-[11px] backdrop-blur-md transition-colors duration-300 ${
+            isDarkHeader || menuOpen
+              ? "text-[#ecebe6] bg-[#0e0f13]/75"
+              : "text-[#0e0f13] bg-[#f6f3ec]/80"
           }`}
         >
           <svg
@@ -1250,13 +1252,21 @@ export default function ArloMerrenEvidexPage() {
       </section>
 
       {/* 3B. FULL-BLEED PARALLAX CURTAIN (#locker) */}
-      <section id="locker" className="relative h-[78vh] w-full overflow-hidden bg-[#0b0c10]">
+      <section id="locker" className="relative h-[62vh] sm:h-[78vh] w-full overflow-hidden bg-[#0b0c10]">
         <img
           ref={lockerImgRef}
           src="/images/locker-curtain.svg"
           alt="Evidex War-Room Archive Curtain"
           className="absolute inset-x-0 -top-[12%] w-full h-[124%] object-cover"
         />
+        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+          <p className="font-s italic text-[clamp(26px,4vw,48px)] text-[#ecebe6] max-w-2xl leading-tight">
+            Every contradiction leaves a trace.
+          </p>
+          <span className="cap text-[#6d84ff] mt-3 tracking-[0.16em]">
+            EVIDEX INDIA DRILL ARCHIVE // TRACK 04
+          </span>
+        </div>
       </section>
 
       {/* 4. CHAMFERED SVG EVIDENCE ARCHIVE GRID (#hall — Deep Obsidian #0b0c10) */}
