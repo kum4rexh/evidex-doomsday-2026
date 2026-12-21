@@ -760,10 +760,10 @@ export default function ArloMerrenEvidexPage() {
         {/* Top-Left Polished Option B Reticle + Pulse Emblem + Wordmark */}
         <a
           href="#"
-          className={`pointer-events-auto flex items-center gap-2.5 sm:gap-3.5 px-2.5 py-1.5 rounded-[11px] backdrop-blur-md transition-colors duration-300 ${
+          className={`pointer-events-auto flex items-center gap-2.5 sm:gap-3.5 px-2.5 py-1.5 rounded-[11px] backdrop-blur-md shadow-sm transition-colors duration-300 ${
             isDarkHeader || menuOpen
-              ? "text-[#ecebe6] bg-[#0e0f13]/75"
-              : "text-[#0e0f13] bg-[#f6f3ec]/80"
+              ? "text-[#ecebe6] bg-[#0e0f13]/90"
+              : "text-[#0e0f13] bg-[#f6f3ec]/95"
           }`}
         >
           <svg
@@ -824,7 +824,7 @@ export default function ArloMerrenEvidexPage() {
                 ? "bg-[#2f4bff] border-[#2f4bff] text-[#f6f3ec]"
                 : isDarkHeader
                   ? "bg-[#ecebe6] border-[#ecebe6] text-[#0e0f13]"
-                  : "bg-transparent border-[#0e0f13] text-[#0e0f13]"
+                  : "bg-[#f6f3ec]/95 border-[#0e0f13]/85 text-[#0e0f13] backdrop-blur-md shadow-sm"
             }`}
           >
             {menuOpen ? (
@@ -956,7 +956,7 @@ export default function ArloMerrenEvidexPage() {
         onClick={() => setShowCmdK(true)}
         title="Evidex Command Palette (⌘K)"
         aria-label="Open Evidex Command Palette"
-        className="fixed bottom-5 left-5 z-40 w-11 h-11 rounded-xl bg-[#0e0f13] border border-white/15 shadow-xl flex items-center justify-center hover:border-[#2f4bff] hover:scale-105 transition cursor-pointer"
+        className="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#0e0f13]/95 border border-white/15 shadow-xl flex items-center justify-center hover:border-[#2f4bff] hover:scale-105 transition cursor-pointer"
       >
         <svg width="26" height="26" viewBox="0 0 44 44" fill="none" aria-hidden="true">
           <path
@@ -1474,7 +1474,7 @@ export default function ArloMerrenEvidexPage() {
                     type="text"
                     value={askQuery}
                     onChange={(e) => setAskQuery(e.target.value)}
-                    placeholder="Ask across all drill logs (e.g. Is Bridge Span B open?)"
+                    placeholder="Ask Evidex across all drill logs..."
                     className="flex-1 min-w-0 bg-[#14161c] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-[#ecebe6] placeholder-[#8b909b] focus:outline-none focus:border-[#2f4bff]"
                   />
                   <button
