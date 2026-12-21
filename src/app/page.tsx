@@ -1390,20 +1390,20 @@ export default function ArloMerrenEvidexPage() {
       {/* 5. CURVED ELLIPTICAL ARCH CONTRADICTION & INSPECTOR STAGE (#store — Warm Paper #f1ede4) */}
       <section
         id="store"
-        className="relative bg-[#f1ede4] text-[#0e0f13] pt-24 pb-24 px-6"
+        className="relative bg-[#f1ede4] text-[#0e0f13] pt-20 sm:pt-24 pb-20 sm:pb-24 px-4 sm:px-6 overflow-hidden"
         style={{
-          borderRadius: "50% 50% 0 0 / 8vh 8vh 0 0",
-          marginTop: "-6vh",
+          borderRadius: "50% 50% 0 0 / 6vh 6vh 0 0",
+          marginTop: "-5vh",
         }}
       >
-        <div className="max-w-7xl mx-auto space-y-14">
+        <div className="max-w-7xl mx-auto space-y-12 sm:space-y-14 min-w-0">
           {/* Contradiction Engine */}
-          <div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-              <div>
+              <div className="min-w-0 max-w-full">
                 <div className="cap text-[#2f4bff] mb-2">FORENSIC CROSS-CHECK</div>
                 <TypewriterHeadline
-                  className="text-[clamp(34px,4.2vw,58px)] leading-[0.95] uppercase tracking-[-0.03em]"
+                  className="text-[clamp(24px,4.2vw,58px)] leading-[0.98] uppercase tracking-[-0.03em] break-words"
                   segments={[
                     { text: "ACTIVE ", serif: false },
                     { text: "CONTRADICTIONS", serif: true, accent: true },
@@ -1431,7 +1431,7 @@ export default function ArloMerrenEvidexPage() {
 
             {/* AI Cross-Exam Interrogator + Recommended Triage Actions */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-              <div className="lg:col-span-7 rounded-2xl bg-[#0e0f13] text-[#ecebe6] p-6 space-y-4">
+              <div className="lg:col-span-7 rounded-2xl bg-[#0e0f13] text-[#ecebe6] p-4 sm:p-6 space-y-4 min-w-0">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-[#6d84ff]" />
@@ -1456,7 +1456,7 @@ export default function ArloMerrenEvidexPage() {
                     value={askQuery}
                     onChange={(e) => setAskQuery(e.target.value)}
                     placeholder="Ask across all drill logs (e.g. Is Bridge Span B open?)"
-                    className="flex-1 bg-[#14161c] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-[#ecebe6] placeholder-[#8b909b] focus:outline-none focus:border-[#2f4bff]"
+                    className="flex-1 min-w-0 bg-[#14161c] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-[#ecebe6] placeholder-[#8b909b] focus:outline-none focus:border-[#2f4bff]"
                   />
                   <button
                     type="submit"
